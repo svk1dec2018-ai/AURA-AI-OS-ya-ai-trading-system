@@ -5,26 +5,26 @@ It inventories the repository; it does not certify later implementation phases.
 
 **Phase 0: PASS**
 
-- Repository files: 562
-- Python modules: 429
-- Source modules: 232
-- Test modules: 169
-- Static test functions: 702
-- Entrypoints: 94
-- Known stub/incomplete candidates: 105
+- Repository files: 568
+- Python modules: 434
+- Source modules: 235
+- Test modules: 171
+- Static test functions: 717
+- Entrypoints: 95
+- Known stub/incomplete candidates: 106
 
 ## Repository structure
 
 | Asset class | Count |
 |---|---:|
-| `automation_entrypoint` | 33 |
+| `automation_entrypoint` | 34 |
 | `ci_or_repository_policy` | 2 |
 | `configuration_or_structured_evidence` | 6 |
 | `container_configuration` | 2 |
 | `documentation` | 41 |
 | `documentation_or_validation_evidence` | 21 |
 | `knowledge_corpus_asset` | 2 |
-| `python` | 429 |
+| `python` | 434 |
 | `repository_asset` | 24 |
 | `repository_configuration` | 2 |
 
@@ -32,8 +32,8 @@ It inventories the repository; it does not certify later implementation phases.
 
 | Component | Module count |
 |---|---:|
-| `agents` | 20 |
-| `ai` | 5 |
+| `agents` | 22 |
+| `ai` | 6 |
 | `aura2` | 12 |
 | `backtest` | 3 |
 | `connectors` | 3 |
@@ -63,7 +63,7 @@ It inventories the repository; it does not certify later implementation phases.
 | `risk` | 4 |
 | `runtime` | 19 |
 | `strategy` | 3 |
-| `validation` | 169 |
+| `validation` | 171 |
 | `webapp` | 11 |
 
 ## Entrypoints
@@ -164,6 +164,7 @@ It inventories the repository; it does not certify later implementation phases.
 | `scripts/stop_aura2_dashboard.ps1` | shell-launcher |
 | `scripts/stop_aura_fleet.ps1` | shell-launcher |
 | `scripts/stop_aura_production.ps1` | shell-launcher |
+| `scripts/sync_aura_env.ps1` | shell-launcher |
 
 ## Python module classifications
 
@@ -172,14 +173,16 @@ It inventories the repository; it does not certify later implementation phases.
 | `aura/__init__.py` | package_marker | package | 0 | 2 | 0 |
 | `aura/agents/adaptive_model_router.py` | source | agents | 9 | 1 | 4 |
 | `aura/agents/advisory_specialists.py` | source | agents | 9 | 0 | 3 |
-| `aura/agents/ai_council.py` | source | agents | 9 | 1 | 7 |
+| `aura/agents/ai_council.py` | source | agents | 9 | 1 | 9 |
 | `aura/agents/audit.py` | source | agents | 9 | 4 | 6 |
 | `aura/agents/base.py` | source | agents | 9 | 5 | 1 |
+| `aura/agents/compatible_cloud_providers.py` | source | agents | 9 | 1 | 3 |
 | `aura/agents/context_enrichment.py` | source | agents | 9 | 1 | 5 |
 | `aura/agents/deliberation.py` | source | agents | 9 | 5 | 2 |
 | `aura/agents/external_specialists.py` | source | agents | 9 | 3 | 5 |
 | `aura/agents/forecast_specialist.py` | source | agents | 9 | 1 | 3 |
 | `aura/agents/models.py` | source | agents | 9 | 30 | 1 |
+| `aura/agents/nvidia_provider.py` | source | agents | 9 | 1 | 2 |
 | `aura/agents/ollama_provider.py` | source | agents | 9 | 1 | 4 |
 | `aura/agents/openai_provider.py` | source | agents | 9 | 1 | 4 |
 | `aura/agents/orchestrator.py` | source | agents | 9 | 9 | 5 |
@@ -194,7 +197,8 @@ It inventories the repository; it does not certify later implementation phases.
 | `aura/ai/free_ai_cli.py` | source | ai | 9 | 1 | 2 |
 | `aura/ai/free_models.py` | source | ai | 9 | 1 | 0 |
 | `aura/ai/ollama_structured.py` | source | ai | 9 | 2 | 2 |
-| `aura/ai/openai_responses.py` | source | ai | 9 | 2 | 0 |
+| `aura/ai/openai_chat_compatible.py` | source | ai | 9 | 2 | 1 |
+| `aura/ai/openai_responses.py` | source | ai | 9 | 3 | 0 |
 | `aura/aura2/__init__.py` | package_marker | aura2 | 9 | 0 | 1 |
 | `aura/aura2/cli.py` | source | aura2 | 9 | 0 | 1 |
 | `aura/aura2/external_artifact.py` | source | aura2 | 9 | 1 | 2 |
@@ -410,7 +414,7 @@ It inventories the repository; it does not certify later implementation phases.
 | `aura/webapp/research_runner.py` | source | webapp | 13 | 1 | 8 |
 | `aura/webapp/security.py` | source | webapp | 13 | 0 | 0 |
 | `aura/webapp/server.py` | source | webapp | 13 | 2 | 9 |
-| `aura/webapp/server_v3.py` | source | webapp | 13 | 2 | 9 |
+| `aura/webapp/server_v3.py` | source | webapp | 13 | 3 | 9 |
 | `examples/check_angel_one_account.py` | entrypoint | examples | 4 | 0 | 1 |
 | `examples/check_dhan_universe.py` | entrypoint | examples | 5 | 0 | 2 |
 | `examples/evaluate_production_release.py` | entrypoint | examples | 7 | 0 | 2 |
@@ -446,7 +450,7 @@ It inventories the repository; it does not certify later implementation phases.
 | `tests/test_aura2_next_dashboard.py` | test | validation | 13 | 0 | 4 |
 | `tests/test_aura2_scanner_bridge.py` | test | validation | 1 | 0 | 5 |
 | `tests/test_aura_fleet.py` | test | validation | 12 | 0 | 5 |
-| `tests/test_aura_fleet_runtime.py` | test | validation | 12 | 0 | 5 |
+| `tests/test_aura_fleet_runtime.py` | test | validation | 12 | 0 | 6 |
 | `tests/test_aura_readiness.py` | test | validation | 13 | 0 | 1 |
 | `tests/test_aura_webapp.py` | test | validation | 1 | 0 | 5 |
 | `tests/test_aura_webapp_v3.py` | test | validation | 1 | 0 | 4 |
@@ -508,6 +512,7 @@ It inventories the repository; it does not certify later implementation phases.
 | `tests/test_forecast_providers.py` | test | validation | 1 | 0 | 3 |
 | `tests/test_forecast_specialist.py` | test | validation | 1 | 0 | 3 |
 | `tests/test_free_ai_models.py` | test | validation | 9 | 0 | 2 |
+| `tests/test_free_cloud_ai_providers.py` | test | validation | 9 | 0 | 3 |
 | `tests/test_free_intelligence.py` | test | validation | 0 | 0 | 2 |
 | `tests/test_free_public_ai_context.py` | test | validation | 1 | 0 | 4 |
 | `tests/test_futures_roll.py` | test | validation | 1 | 0 | 2 |
@@ -542,6 +547,7 @@ It inventories the repository; it does not certify later implementation phases.
 | `tests/test_multi_backtest.py` | test | validation | 1 | 0 | 5 |
 | `tests/test_multi_market_paper.py` | test | validation | 1 | 0 | 16 |
 | `tests/test_multi_market_scanner.py` | test | validation | 1 | 0 | 10 |
+| `tests/test_nvidia_integration.py` | test | validation | 9 | 0 | 2 |
 | `tests/test_oanda.py` | test | validation | 5 | 0 | 1 |
 | `tests/test_observable_public_council.py` | test | validation | 1 | 0 | 5 |
 | `tests/test_ollama_ai_council.py` | test | validation | 1 | 0 | 6 |

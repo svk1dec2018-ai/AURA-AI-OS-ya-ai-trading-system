@@ -241,7 +241,7 @@ python examples/run_production_preflight.py --mode paper --connector public
 Public crypto live-data path:
 
 ```bash
-python examples/run_public_crypto_live.py
+python examples/run_public_crypto_live.py coinbase BTC-USD
 ```
 
 Autonomous strategy research farm:

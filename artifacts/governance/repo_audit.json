@@ -48,7 +48,15 @@
       },
       {
         "from": "aura/agents/ai_council.py",
+        "to": "aura/agents/compatible_cloud_providers.py"
+      },
+      {
+        "from": "aura/agents/ai_council.py",
         "to": "aura/agents/models.py"
+      },
+      {
+        "from": "aura/agents/ai_council.py",
+        "to": "aura/agents/nvidia_provider.py"
       },
       {
         "from": "aura/agents/ai_council.py",
@@ -93,6 +101,18 @@
       {
         "from": "aura/agents/base.py",
         "to": "aura/agents/models.py"
+      },
+      {
+        "from": "aura/agents/compatible_cloud_providers.py",
+        "to": "aura/agents/openai_provider.py"
+      },
+      {
+        "from": "aura/agents/compatible_cloud_providers.py",
+        "to": "aura/ai/openai_chat_compatible.py"
+      },
+      {
+        "from": "aura/agents/compatible_cloud_providers.py",
+        "to": "aura/ai/openai_responses.py"
       },
       {
         "from": "aura/agents/context_enrichment.py",
@@ -157,6 +177,14 @@
       {
         "from": "aura/agents/models.py",
         "to": "aura/domain/models.py"
+      },
+      {
+        "from": "aura/agents/nvidia_provider.py",
+        "to": "aura/agents/openai_provider.py"
+      },
+      {
+        "from": "aura/agents/nvidia_provider.py",
+        "to": "aura/ai/openai_chat_compatible.py"
       },
       {
         "from": "aura/agents/ollama_provider.py",
@@ -360,6 +388,10 @@
       },
       {
         "from": "aura/ai/ollama_structured.py",
+        "to": "aura/ai/openai_responses.py"
+      },
+      {
+        "from": "aura/ai/openai_chat_compatible.py",
         "to": "aura/ai/openai_responses.py"
       },
       {
@@ -3611,6 +3643,10 @@
         "to": "aura/fleet/worker.py"
       },
       {
+        "from": "tests/test_aura_fleet_runtime.py",
+        "to": "aura/webapp/server_v3.py"
+      },
+      {
         "from": "tests/test_aura_readiness.py",
         "to": "aura/webapp/readiness.py"
       },
@@ -4343,6 +4379,18 @@
         "to": "aura/ai/free_models.py"
       },
       {
+        "from": "tests/test_free_cloud_ai_providers.py",
+        "to": "aura/agents/compatible_cloud_providers.py"
+      },
+      {
+        "from": "tests/test_free_cloud_ai_providers.py",
+        "to": "aura/ai/openai_chat_compatible.py"
+      },
+      {
+        "from": "tests/test_free_cloud_ai_providers.py",
+        "to": "aura/ai/openai_responses.py"
+      },
+      {
         "from": "tests/test_free_intelligence.py",
         "to": "aura/__init__.py"
       },
@@ -4789,6 +4837,14 @@
       {
         "from": "tests/test_multi_market_scanner.py",
         "to": "aura/strategy/ema.py"
+      },
+      {
+        "from": "tests/test_nvidia_integration.py",
+        "to": "aura/agents/nvidia_provider.py"
+      },
+      {
+        "from": "tests/test_nvidia_integration.py",
+        "to": "aura/ai/openai_chat_compatible.py"
       },
       {
         "from": "tests/test_oanda.py",
@@ -5875,20 +5931,24 @@
     {
       "kind": "shell-launcher",
       "path": "scripts/stop_aura_production.ps1"
+    },
+    {
+      "kind": "shell-launcher",
+      "path": "scripts/sync_aura_env.ps1"
     }
   ],
   "files": [
     {
       "asset_class": "container_configuration",
-      "bytes": 125,
+      "bytes": 215,
       "path": ".dockerignore",
-      "sha256": "365d8a13661be3d64583ac2183f4c4f99162edc8e8d28752780fc47c4a906fa4"
+      "sha256": "2ee609be7aac13285f582e2f66cc2484ff19dd7f56e11604246355fd048c8239"
     },
     {
       "asset_class": "repository_configuration",
-      "bytes": 3346,
+      "bytes": 4739,
       "path": ".env.example",
-      "sha256": "a3543a59e9e7479b7c9d06be6a2c5b10218d24811b750e8bebf772843e6275ad"
+      "sha256": "81bab9c07a44d3c69e2943a65f4b66b2e4ceb1c8fb9497147d1168ffa2de9744"
     },
     {
       "asset_class": "repository_asset",
@@ -5904,9 +5964,9 @@
     },
     {
       "asset_class": "ci_or_repository_policy",
-      "bytes": 4537,
+      "bytes": 5514,
       "path": ".github/workflows/ci.yml",
-      "sha256": "a3e250a15690ea7d21d0a209dcf377276d138ff8243d064fbd173319b3fd6b6a"
+      "sha256": "1c6331bab08bea651bc2b392e9ea3a510507729f82ff25c5f93e1827a69f6a68"
     },
     {
       "asset_class": "ci_or_repository_policy",
@@ -5916,9 +5976,9 @@
     },
     {
       "asset_class": "repository_configuration",
-      "bytes": 240,
+      "bytes": 254,
       "path": ".gitignore",
-      "sha256": "0718db3fc22a4ced93ce2e4746a27fece24210272256fd70194ba5f7f2975c1e"
+      "sha256": "4cef93372641f6a1e696a0a01ea15493bf7f84ebe291b7964919fcc5f4275b6b"
     },
     {
       "asset_class": "documentation_or_validation_evidence",
@@ -5946,15 +6006,15 @@
     },
     {
       "asset_class": "automation_entrypoint",
-      "bytes": 127,
+      "bytes": 304,
       "path": "CONFIGURE_AURA.cmd",
-      "sha256": "cdce1ff82be0608849d89b9571f28188853ad7edb07a125204d4f7820b60ead2"
+      "sha256": "88edccc455977974e6648dc83145472f230f49addde9ddf09bf53350ebddb597"
     },
     {
       "asset_class": "container_configuration",
-      "bytes": 609,
+      "bytes": 632,
       "path": "Dockerfile",
-      "sha256": "6361ec8d9372663c3fcb87943cbe88aeec1fef51ece0232e63edba5ba495a9ae"
+      "sha256": "31dcdbcf31aebc766d7b20cca78371a7dfb276fe8b89f264523f0a00cdba0824"
     },
     {
       "asset_class": "automation_entrypoint",
@@ -5970,9 +6030,9 @@
     },
     {
       "asset_class": "documentation_or_validation_evidence",
-      "bytes": 17541,
+      "bytes": 17558,
       "path": "README.md",
-      "sha256": "9148eb4dae4d66ce72392f4b4363ce5d4a69b1265439b1a815640baf119815c5"
+      "sha256": "e78246f28552d30c30568c10e7bb0db1b42b1d939b6241db71d46408ed1297f4"
     },
     {
       "asset_class": "automation_entrypoint",
@@ -6084,9 +6144,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 7380,
+      "bytes": 8280,
       "path": "aura/agents/adaptive_model_router.py",
-      "sha256": "43533c61c81ae7ce1eec7240fc70de9b9ecb1cbfdc7a27ce38a16bd1aa9cf3cb"
+      "sha256": "d1364724f108dc945cc64170560d1dfa6d070dc585d2a327326774bc173bf433"
     },
     {
       "asset_class": "python",
@@ -6096,9 +6156,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 6488,
+      "bytes": 7148,
       "path": "aura/agents/ai_council.py",
-      "sha256": "110d4dc5a39e3370a7284e70051f6e379b038a02ea613f7597c35fad042e5ec5"
+      "sha256": "ae7f105488a214ad9deda074c35790464179e6c3d2ba8045717242f45dc8c4b8"
     },
     {
       "asset_class": "python",
@@ -6111,6 +6171,12 @@
       "bytes": 623,
       "path": "aura/agents/base.py",
       "sha256": "ad4fdb0f3b8b9e8c7c99c075240f99ac412da0bfe9f82bc230830ba79d7d28ac"
+    },
+    {
+      "asset_class": "python",
+      "bytes": 4731,
+      "path": "aura/agents/compatible_cloud_providers.py",
+      "sha256": "aa72ce48be17aad278cd5b4380ba767c984bcbac708af7f6b87ad6e7f83f919f"
     },
     {
       "asset_class": "python",
@@ -6144,6 +6210,12 @@
     },
     {
       "asset_class": "python",
+      "bytes": 2209,
+      "path": "aura/agents/nvidia_provider.py",
+      "sha256": "a9d4ea2db1fa97224aaab5c77dbcc03fb58fc4dda95cac8651dd7edab15049e7"
+    },
+    {
+      "asset_class": "python",
       "bytes": 13932,
       "path": "aura/agents/ollama_provider.py",
       "sha256": "a66b9ef4e79788cd3dac84904e1b80fa6e48d117ba136e5b8e6a4c509a1dcb96"
@@ -6162,9 +6234,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 2289,
+      "bytes": 3439,
       "path": "aura/agents/providers.py",
-      "sha256": "5ab348f2b2ce7ca04180a78f3922dde6ed839a2e47e4d7be3970a1b8b0fa4bec"
+      "sha256": "5f8b16a3bd054f0cb4c033e516fe5b724a20cf211e1a15ca06d7bb92e187dd54"
     },
     {
       "asset_class": "python",
@@ -6228,9 +6300,15 @@
     },
     {
       "asset_class": "python",
-      "bytes": 8722,
+      "bytes": 7725,
+      "path": "aura/ai/openai_chat_compatible.py",
+      "sha256": "868e325de5e042259d1dc5600b3e548921833596e4ed8b9a35168003b9236ce4"
+    },
+    {
+      "asset_class": "python",
+      "bytes": 9511,
       "path": "aura/ai/openai_responses.py",
-      "sha256": "a429bac1816964545434eb26347aac50810afdbb8b129c829b88b8c87dd06842"
+      "sha256": "fd3c8aaec537eb62b45d444b9c81debb51b9611cdd9cd88d6a681943a33057f3"
     },
     {
       "asset_class": "python",
@@ -6774,9 +6852,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 3612,
+      "bytes": 4318,
       "path": "aura/fleet/streaming.py",
-      "sha256": "1ef48536f19c40b668c91b071c31048df463ef0a8c9ddde789f78cfe27324d53"
+      "sha256": "4f6c40a58ae2d9d9875db9aefd7548438a4a46e4284a0c59678b15e32d75d90d"
     },
     {
       "asset_class": "python",
@@ -6918,9 +6996,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 16421,
+      "bytes": 16429,
       "path": "aura/maintenance/models.py",
-      "sha256": "1f246d374478bfbce9a6a01069ea85543f987b1f74794f710068156b510a5687"
+      "sha256": "db31d997c8822b1c84ad41d5c2cb37807f7731b2ffb9870a34f443a01ff7f0fa"
     },
     {
       "asset_class": "python",
@@ -7128,9 +7206,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 31283,
+      "bytes": 31259,
       "path": "aura/ops/repository_audit.py",
-      "sha256": "6747c23ce2b0dae2c6135c538c12c02bdc67e0152c4777b9dcd549e52fac2537"
+      "sha256": "dc67e379d5a3757c8e78f6672bd01803ec6484dedfe3bed8241381a33a198b5a"
     },
     {
       "asset_class": "python",
@@ -7608,15 +7686,15 @@
     },
     {
       "asset_class": "repository_asset",
-      "bytes": 30878,
+      "bytes": 30945,
       "path": "dashboard/app/globals.css",
-      "sha256": "3e000d5359727e17dba324adeac24bf47b15622b373cbc25454b405b6307fdbb"
+      "sha256": "7d91d61e81b04c58f8a55487b7cfaad352471ab3389f325436d23e494e6b8244"
     },
     {
       "asset_class": "repository_asset",
-      "bytes": 390,
+      "bytes": 422,
       "path": "dashboard/app/layout.tsx",
-      "sha256": "5269f134e949317c7a0a7ba989a42c07e84e266541e59d6dd57c9f63ee67a027"
+      "sha256": "419fac0548b542efd25a71300bc577a93691ce2494b91c96dcde486ba46c9214"
     },
     {
       "asset_class": "repository_asset",
@@ -7674,9 +7752,9 @@
     },
     {
       "asset_class": "repository_asset",
-      "bytes": 305,
+      "bytes": 281,
       "path": "dashboard/next.config.mjs",
-      "sha256": "8f1640bc65005906881140ea03efbdc665513e0e0cb87da5bf668fe74e546030"
+      "sha256": "61c9f6bed565eb2d177b40cb93f304a2ac67f0e70e5db24de9c12012053f8e1e"
     },
     {
       "asset_class": "configuration_or_structured_evidence",
@@ -7764,9 +7842,9 @@
     },
     {
       "asset_class": "documentation",
-      "bytes": 48644,
+      "bytes": 50750,
       "path": "docs/AURA_PROJECT_MEMORY_A_TO_Z.md",
-      "sha256": "fd50a9875538226e1ec1f9e16dbe4a6f596f6359824cb8748e30964c8ada48e0"
+      "sha256": "a6c460816b11d6133d7c77617868c82a62d0747152f6661a43ec66ea78f68f55"
     },
     {
       "asset_class": "documentation",
@@ -7872,9 +7950,9 @@
     },
     {
       "asset_class": "documentation",
-      "bytes": 12965,
+      "bytes": 13042,
       "path": "docs/IMPLEMENTATION_STATUS.md",
-      "sha256": "ded4bc7f6e0f57c9179e671218cd1a41f4041681b42528dcf8053f737cdba3f1"
+      "sha256": "ebe923e1d104ad0bdff357e131387357a1124c20d77de7e1157352b85566ae59"
     },
     {
       "asset_class": "documentation",
@@ -7932,9 +8010,9 @@
     },
     {
       "asset_class": "documentation",
-      "bytes": 7964,
+      "bytes": 9545,
       "path": "docs/PRODUCTION_READINESS.md",
-      "sha256": "2393f600946d5468b9c0606d48eb8383a71f2d84c7b3aded3241f7a0c620e0a3"
+      "sha256": "e9a18caf7a0e939326c3f095c8d8c9257e4cb0f8a7c24c7c7d61049cdead75c3"
     },
     {
       "asset_class": "documentation",
@@ -8148,9 +8226,9 @@
     },
     {
       "asset_class": "automation_entrypoint",
-      "bytes": 7887,
+      "bytes": 8309,
       "path": "scripts/final_setup_aura.ps1",
-      "sha256": "6627142cfae32cf04f4a16f6bb84b478944dd96cfa330e21b2fdbaf745372e6e"
+      "sha256": "9f913d1f6e34676e44ad16ea46dfd239abf362cbc66d8c5f95e6a64df98d9d5c"
     },
     {
       "asset_class": "python",
@@ -8190,9 +8268,9 @@
     },
     {
       "asset_class": "automation_entrypoint",
-      "bytes": 3943,
+      "bytes": 4683,
       "path": "scripts/start_aura_fleet.ps1",
-      "sha256": "80c592f376494ba9f4071086cc8b7a47222578b0444d98e7640020cb221ba3c6"
+      "sha256": "4a4851701f53010dd07c1ff26fb6d3898f231fbf393856b85a645f994564e87f"
     },
     {
       "asset_class": "automation_entrypoint",
@@ -8225,6 +8303,12 @@
       "sha256": "d38c340de1b778917de4425877cb857634627704468940e400c907e86337fc47"
     },
     {
+      "asset_class": "automation_entrypoint",
+      "bytes": 1709,
+      "path": "scripts/sync_aura_env.ps1",
+      "sha256": "b68c6ec907e21e997b58ee6f456b32b8979cf196c21542237ea15c3241e54f49"
+    },
+    {
       "asset_class": "documentation_or_validation_evidence",
       "bytes": 5968,
       "path": "strategy_lab_validation.txt",
@@ -8238,9 +8322,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 7327,
+      "bytes": 8670,
       "path": "tests/test_adaptive_model_router.py",
-      "sha256": "1c5650a066b6d444f83e1e4bacaf665e1f888d9afadceeaccb1f8f3b15564259"
+      "sha256": "690eb20329cf73e9caedd2e1d136da9e090d6d0a3df2196462b67eba1f99ee7f"
     },
     {
       "asset_class": "python",
@@ -8340,9 +8424,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 3284,
+      "bytes": 7738,
       "path": "tests/test_aura_fleet_runtime.py",
-      "sha256": "270157b970f40b68b71a312df82a36cc2799d80f1758b6e19f23eda44c9e7618"
+      "sha256": "a2246b85e98c4618871bf717c28bd79855df35e5162a40bba516082fe418680b"
     },
     {
       "asset_class": "python",
@@ -8586,9 +8670,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 3225,
+      "bytes": 3609,
       "path": "tests/test_dhan_instruments.py",
-      "sha256": "1ed352d42305f8af5f36c06c4ebef97935b4bb68011bced36c1cebba622687b5"
+      "sha256": "7ad6543fec6077b359ab9e09a841c0759b2b3d1d16015a04985bba3a0becc636"
     },
     {
       "asset_class": "python",
@@ -8664,9 +8748,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 3461,
+      "bytes": 7287,
       "path": "tests/test_final_production_package.py",
-      "sha256": "32400fdcd67c158e414352afcbbe76e0a23ec4e51c8609c6d6e6415f18021ddf"
+      "sha256": "dea60715fcd35fbbdc3711ab781459f6120d1ed6876696ddb43e5c72f98f4765"
     },
     {
       "asset_class": "python",
@@ -8709,6 +8793,12 @@
       "bytes": 3552,
       "path": "tests/test_free_ai_models.py",
       "sha256": "49fad725b17e0827676ae69f45db8124928ae0349253ccf955a240cd9b1c60d7"
+    },
+    {
+      "asset_class": "python",
+      "bytes": 4627,
+      "path": "tests/test_free_cloud_ai_providers.py",
+      "sha256": "55129f10326998fa94a7648314a47804537094cf0e80f58f32e2f500dde0b6ec"
     },
     {
       "asset_class": "python",
@@ -8913,6 +9003,12 @@
       "bytes": 5427,
       "path": "tests/test_multi_market_scanner.py",
       "sha256": "9b037d4082aaf1db3d990f69355fb76bac7b328cb0640672d514c3eb75b86903"
+    },
+    {
+      "asset_class": "python",
+      "bytes": 2368,
+      "path": "tests/test_nvidia_integration.py",
+      "sha256": "299be440bf606c39f7fbd4fda02c7332c34d7e2889c84d3f5b17617701e9ff12"
     },
     {
       "asset_class": "python",
@@ -9216,9 +9312,9 @@
     },
     {
       "asset_class": "python",
-      "bytes": 6849,
+      "bytes": 6821,
       "path": "tests/test_telegram_alerts.py",
-      "sha256": "f794090c00dc9223b0ad8661790e8365086dc7325da95d37289f3641f1cf3337"
+      "sha256": "00011aa362d9c10940820c51748025b93ac2801661abf1d27c122f3cbabb67c8"
     },
     {
       "asset_class": "python",
@@ -9295,6 +9391,12 @@
         "kind": "suppressed-exception",
         "line": 83,
         "path": "aura/fleet/service_runner.py"
+      },
+      {
+        "classification": "review-required",
+        "kind": "suppressed-exception",
+        "line": 35,
+        "path": "aura/fleet/streaming.py"
       },
       {
         "classification": "review-required",
@@ -9425,7 +9527,7 @@
         "aura/agents/providers.py",
         "aura/agents/reliability.py"
       ],
-      "lines": 203,
+      "lines": 225,
       "module": "aura.agents.adaptive_model_router",
       "parsed": true,
       "path": "aura/agents/adaptive_model_router.py",
@@ -9434,7 +9536,7 @@
       ],
       "primary_phase": 9,
       "role": "source",
-      "sha256": "43533c61c81ae7ce1eec7240fc70de9b9ecb1cbfdc7a27ce38a16bd1aa9cf3cb",
+      "sha256": "d1364724f108dc945cc64170560d1dfa6d070dc585d2a327326774bc173bf433",
       "standard_library_dependencies": [
         "__future__",
         "dataclasses",
@@ -9477,13 +9579,15 @@
       "internal_dependencies": [
         "aura/agents/adaptive_model_router.py",
         "aura/agents/base.py",
+        "aura/agents/compatible_cloud_providers.py",
         "aura/agents/models.py",
+        "aura/agents/nvidia_provider.py",
         "aura/agents/ollama_provider.py",
         "aura/agents/openai_provider.py",
         "aura/agents/providers.py",
         "aura/agents/reliability.py"
       ],
-      "lines": 191,
+      "lines": 207,
       "module": "aura.agents.ai_council",
       "parsed": true,
       "path": "aura/agents/ai_council.py",
@@ -9492,7 +9596,7 @@
       ],
       "primary_phase": 9,
       "role": "source",
-      "sha256": "110d4dc5a39e3370a7284e70051f6e379b038a02ea613f7597c35fad042e5ec5",
+      "sha256": "ae7f105488a214ad9deda074c35790464179e6c3d2ba8045717242f45dc8c4b8",
       "standard_library_dependencies": [
         "__future__",
         "dataclasses",
@@ -9557,6 +9661,33 @@
       "standard_library_dependencies": [
         "__future__",
         "abc"
+      ],
+      "third_party_dependencies": []
+    },
+    {
+      "component": "agents",
+      "direct_test_files": [
+        "tests/test_free_cloud_ai_providers.py"
+      ],
+      "internal_dependencies": [
+        "aura/agents/openai_provider.py",
+        "aura/ai/openai_chat_compatible.py",
+        "aura/ai/openai_responses.py"
+      ],
+      "lines": 156,
+      "module": "aura.agents.compatible_cloud_providers",
+      "parsed": true,
+      "path": "aura/agents/compatible_cloud_providers.py",
+      "phase_coverage": [
+        9
+      ],
+      "primary_phase": 9,
+      "role": "source",
+      "sha256": "aa72ce48be17aad278cd5b4380ba767c984bcbac708af7f6b87ad6e7f83f919f",
+      "standard_library_dependencies": [
+        "__future__",
+        "asyncio",
+        "os"
       ],
       "third_party_dependencies": []
     },
@@ -9740,6 +9871,32 @@
     {
       "component": "agents",
       "direct_test_files": [
+        "tests/test_nvidia_integration.py"
+      ],
+      "internal_dependencies": [
+        "aura/agents/openai_provider.py",
+        "aura/ai/openai_chat_compatible.py"
+      ],
+      "lines": 70,
+      "module": "aura.agents.nvidia_provider",
+      "parsed": true,
+      "path": "aura/agents/nvidia_provider.py",
+      "phase_coverage": [
+        9
+      ],
+      "primary_phase": 9,
+      "role": "source",
+      "sha256": "a9d4ea2db1fa97224aaab5c77dbcc03fb58fc4dda95cac8651dd7edab15049e7",
+      "standard_library_dependencies": [
+        "__future__",
+        "asyncio",
+        "os"
+      ],
+      "third_party_dependencies": []
+    },
+    {
+      "component": "agents",
+      "direct_test_files": [
         "tests/test_ollama_ai_council.py"
       ],
       "internal_dependencies": [
@@ -9857,7 +10014,7 @@
         "aura/agents/models.py",
         "aura/domain/models.py"
       ],
-      "lines": 70,
+      "lines": 97,
       "module": "aura.agents.providers",
       "parsed": true,
       "path": "aura/agents/providers.py",
@@ -9866,7 +10023,7 @@
       ],
       "primary_phase": 9,
       "role": "source",
-      "sha256": "5ab348f2b2ce7ca04180a78f3922dde6ed839a2e47e4d7be3970a1b8b0fa4bec",
+      "sha256": "5f8b16a3bd054f0cb4c033e516fe5b724a20cf211e1a15ca06d7bb92e187dd54",
       "standard_library_dependencies": [
         "__future__",
         "abc",
@@ -10175,11 +10332,43 @@
     {
       "component": "ai",
       "direct_test_files": [
+        "tests/test_free_cloud_ai_providers.py",
+        "tests/test_nvidia_integration.py"
+      ],
+      "internal_dependencies": [
+        "aura/ai/openai_responses.py"
+      ],
+      "lines": 221,
+      "module": "aura.ai.openai_chat_compatible",
+      "parsed": true,
+      "path": "aura/ai/openai_chat_compatible.py",
+      "phase_coverage": [
+        9
+      ],
+      "primary_phase": 9,
+      "role": "source",
+      "sha256": "868e325de5e042259d1dc5600b3e548921833596e4ed8b9a35168003b9236ce4",
+      "standard_library_dependencies": [
+        "__future__",
+        "asyncio",
+        "collections",
+        "json",
+        "os",
+        "re",
+        "typing",
+        "urllib"
+      ],
+      "third_party_dependencies": []
+    },
+    {
+      "component": "ai",
+      "direct_test_files": [
+        "tests/test_free_cloud_ai_providers.py",
         "tests/test_maintenance_authority.py",
         "tests/test_openai_integration.py"
       ],
       "internal_dependencies": [],
-      "lines": 247,
+      "lines": 264,
       "module": "aura.ai.openai_responses",
       "parsed": true,
       "path": "aura/ai/openai_responses.py",
@@ -10188,7 +10377,7 @@
       ],
       "primary_phase": 9,
       "role": "source",
-      "sha256": "a429bac1816964545434eb26347aac50810afdbb8b129c829b88b8c87dd06842",
+      "sha256": "fd3c8aaec537eb62b45d444b9c81debb51b9611cdd9cd88d6a681943a33057f3",
       "standard_library_dependencies": [
         "__future__",
         "asyncio",
@@ -12916,7 +13105,7 @@
         "tests/test_aura_fleet_runtime.py"
       ],
       "internal_dependencies": [],
-      "lines": 116,
+      "lines": 135,
       "module": "aura.fleet.streaming",
       "parsed": true,
       "path": "aura/fleet/streaming.py",
@@ -12925,9 +13114,10 @@
       ],
       "primary_phase": 12,
       "role": "source",
-      "sha256": "1ef48536f19c40b668c91b071c31048df463ef0a8c9ddde789f78cfe27324d53",
+      "sha256": "4f6c40a58ae2d9d9875db9aefd7548438a4a46e4284a0c59678b15e32d75d90d",
       "standard_library_dependencies": [
         "__future__",
+        "importlib",
         "json",
         "time",
         "typing"
@@ -13626,7 +13816,7 @@
         "tests/test_maintenance_change_control.py"
       ],
       "internal_dependencies": [],
-      "lines": 419,
+      "lines": 420,
       "module": "aura.maintenance.models",
       "parsed": true,
       "path": "aura/maintenance/models.py",
@@ -13635,7 +13825,7 @@
       ],
       "primary_phase": 15,
       "role": "source",
-      "sha256": "1f246d374478bfbce9a6a01069ea85543f987b1f74794f710068156b510a5687",
+      "sha256": "db31d997c8822b1c84ad41d5c2cb37807f7731b2ffb9870a34f443a01ff7f0fa",
       "standard_library_dependencies": [
         "__future__",
         "datetime",
@@ -14783,7 +14973,7 @@
       "internal_dependencies": [
         "aura/ops/phase_gates.py"
       ],
-      "lines": 828,
+      "lines": 831,
       "module": "aura.ops.repository_audit",
       "parsed": true,
       "path": "aura/ops/repository_audit.py",
@@ -14792,7 +14982,7 @@
       ],
       "primary_phase": 0,
       "role": "source",
-      "sha256": "6747c23ce2b0dae2c6135c538c12c02bdc67e0152c4777b9dcd549e52fac2537",
+      "sha256": "dc67e379d5a3757c8e78f6672bd01803ec6484dedfe3bed8241381a33a198b5a",
       "standard_library_dependencies": [
         "__future__",
         "argparse",
@@ -16880,6 +17070,7 @@
       "component": "webapp",
       "direct_test_files": [
         "tests/test_aura2_next_dashboard.py",
+        "tests/test_aura_fleet_runtime.py",
         "tests/test_aura_webapp_v3.py"
       ],
       "internal_dependencies": [
@@ -17404,7 +17595,7 @@
         "aura/agents/reliability.py",
         "aura/domain/models.py"
       ],
-      "lines": 248,
+      "lines": 293,
       "module": "tests.test_adaptive_model_router",
       "parsed": true,
       "path": "tests/test_adaptive_model_router.py",
@@ -17414,7 +17605,7 @@
       ],
       "primary_phase": 1,
       "role": "test",
-      "sha256": "1c5650a066b6d444f83e1e4bacaf665e1f888d9afadceeaccb1f8f3b15564259",
+      "sha256": "690eb20329cf73e9caedd2e1d136da9e090d6d0a3df2196462b67eba1f99ee7f",
       "standard_library_dependencies": [
         "__future__",
         "datetime",
@@ -17896,25 +18087,34 @@
         "aura/fleet/events.py",
         "aura/fleet/manifest.py",
         "aura/fleet/streaming.py",
-        "aura/fleet/worker.py"
+        "aura/fleet/worker.py",
+        "aura/webapp/server_v3.py"
       ],
-      "lines": 98,
+      "lines": 221,
       "module": "tests.test_aura_fleet_runtime",
       "parsed": true,
       "path": "tests/test_aura_fleet_runtime.py",
       "phase_coverage": [
-        12
+        12,
+        13
       ],
       "primary_phase": 12,
       "role": "test",
-      "sha256": "270157b970f40b68b71a312df82a36cc2799d80f1758b6e19f23eda44c9e7618",
+      "sha256": "a2246b85e98c4618871bf717c28bd79855df35e5162a40bba516082fe418680b",
       "standard_library_dependencies": [
         "asyncio",
         "datetime",
+        "http",
+        "io",
         "json",
-        "pathlib"
+        "pathlib",
+        "sys",
+        "threading",
+        "types"
       ],
-      "third_party_dependencies": []
+      "third_party_dependencies": [
+        "pytest"
+      ]
     },
     {
       "component": "validation",
@@ -18978,7 +19178,7 @@
         "aura/data/dhan_universe_planner.py",
         "aura/markets/universe.py"
       ],
-      "lines": 77,
+      "lines": 91,
       "module": "tests.test_dhan_instruments",
       "parsed": true,
       "path": "tests/test_dhan_instruments.py",
@@ -18988,11 +19188,14 @@
       ],
       "primary_phase": 1,
       "role": "test",
-      "sha256": "1ed352d42305f8af5f36c06c4ebef97935b4bb68011bced36c1cebba622687b5",
+      "sha256": "7ad6543fec6077b359ab9e09a841c0759b2b3d1d16015a04985bba3a0becc636",
       "standard_library_dependencies": [
+        "datetime",
         "decimal"
       ],
-      "third_party_dependencies": []
+      "third_party_dependencies": [
+        "pytest"
+      ]
     },
     {
       "component": "validation",
@@ -19323,7 +19526,7 @@
       "internal_dependencies": [
         "aura/ops/final_doctor.py"
       ],
-      "lines": 91,
+      "lines": 197,
       "module": "tests.test_final_production_package",
       "parsed": true,
       "path": "tests/test_final_production_package.py",
@@ -19332,11 +19535,16 @@
       ],
       "primary_phase": 15,
       "role": "test",
-      "sha256": "32400fdcd67c158e414352afcbbe76e0a23ec4e51c8609c6d6e6415f18021ddf",
+      "sha256": "dea60715fcd35fbbdc3711ab781459f6120d1ed6876696ddb43e5c72f98f4765",
       "standard_library_dependencies": [
-        "pathlib"
+        "json",
+        "pathlib",
+        "shutil",
+        "subprocess"
       ],
-      "third_party_dependencies": []
+      "third_party_dependencies": [
+        "pytest"
+      ]
     },
     {
       "component": "validation",
@@ -19514,6 +19722,32 @@
       "primary_phase": 9,
       "role": "test",
       "sha256": "49fad725b17e0827676ae69f45db8124928ae0349253ccf955a240cd9b1c60d7",
+      "standard_library_dependencies": [
+        "__future__",
+        "json"
+      ],
+      "third_party_dependencies": [
+        "pytest"
+      ]
+    },
+    {
+      "component": "validation",
+      "direct_test_files": [],
+      "internal_dependencies": [
+        "aura/agents/compatible_cloud_providers.py",
+        "aura/ai/openai_chat_compatible.py",
+        "aura/ai/openai_responses.py"
+      ],
+      "lines": 139,
+      "module": "tests.test_free_cloud_ai_providers",
+      "parsed": true,
+      "path": "tests/test_free_cloud_ai_providers.py",
+      "phase_coverage": [
+        9
+      ],
+      "primary_phase": 9,
+      "role": "test",
+      "sha256": "55129f10326998fa94a7648314a47804537094cf0e80f58f32e2f500dde0b6ec",
       "standard_library_dependencies": [
         "__future__",
         "json"
@@ -20443,6 +20677,31 @@
         "asyncio",
         "datetime",
         "decimal"
+      ],
+      "third_party_dependencies": [
+        "pytest"
+      ]
+    },
+    {
+      "component": "validation",
+      "direct_test_files": [],
+      "internal_dependencies": [
+        "aura/agents/nvidia_provider.py",
+        "aura/ai/openai_chat_compatible.py"
+      ],
+      "lines": 64,
+      "module": "tests.test_nvidia_integration",
+      "parsed": true,
+      "path": "tests/test_nvidia_integration.py",
+      "phase_coverage": [
+        9
+      ],
+      "primary_phase": 9,
+      "role": "test",
+      "sha256": "299be440bf606c39f7fbd4fda02c7332c34d7e2889c84d3f5b17617701e9ff12",
+      "standard_library_dependencies": [
+        "__future__",
+        "json"
       ],
       "third_party_dependencies": [
         "pytest"
@@ -21779,7 +22038,7 @@
       ],
       "primary_phase": 2,
       "role": "test",
-      "sha256": "f794090c00dc9223b0ad8661790e8365086dc7325da95d37289f3641f1cf3337",
+      "sha256": "00011aa362d9c10940820c51748025b93ac2801661abf1d27c122f3cbabb67c8",
       "standard_library_dependencies": [
         "__future__",
         "datetime"
@@ -21924,7 +22183,7 @@
       "third_party_dependencies": []
     }
   ],
-  "repository_tree_sha256": "794778a581c6aac932be4f4a5a4515465345e3ee6c329636e6ffda414d9b4e95",
+  "repository_tree_sha256": "49eb7d6a8fb0436e653aa5cc0b7a9a6421ba0ce228cb3dd419e5eff18b93d412",
   "schema_version": 1,
   "scope": {
     "excluded": [
@@ -22292,6 +22551,12 @@
       "path": "aura/fleet/service_runner.py"
     },
     {
+      "classification": "review-required",
+      "kind": "suppressed-exception",
+      "line": 35,
+      "path": "aura/fleet/streaming.py"
+    },
+    {
       "classification": "intentional",
       "kind": "abstract-contract",
       "line": 30,
@@ -22569,15 +22834,15 @@
     }
   ],
   "summary": {
-    "directly_tested_source_modules": 204,
-    "entrypoints": 94,
+    "directly_tested_source_modules": 207,
+    "entrypoints": 95,
     "parse_errors": 0,
-    "python_modules": 429,
-    "repository_files": 562,
-    "source_modules": 232,
-    "static_test_functions": 702,
-    "stub_candidates": 105,
-    "test_modules": 169,
+    "python_modules": 434,
+    "repository_files": 568,
+    "source_modules": 235,
+    "static_test_functions": 717,
+    "stub_candidates": 106,
+    "test_modules": 171,
     "unclassified_modules": 0,
     "unknown_assets": 0,
     "unresolved_internal_imports": 0

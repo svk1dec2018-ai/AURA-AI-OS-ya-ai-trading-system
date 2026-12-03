@@ -1,5 +1,6 @@
 from __future__ import annotations  # noqa: I001
 
+import importlib
 import json
 import time
 import typing
@@ -27,6 +28,13 @@ class RedisFleetSSE:
         self.url = url
         self.namespace = namespace
         self._client = client
+        self._redis_errors: tuple[type[Exception], ...] = ()
+        try:
+            redis_exceptions = importlib.import_module("redis.exceptions")
+        except ModuleNotFoundError:
+            pass
+        else:
+            self._redis_errors = (redis_exceptions.RedisError,)
 
     @property
     def client(self) -> typing.Any:
@@ -37,11 +45,19 @@ class RedisFleetSSE:
                 raise RuntimeError(
                     "Fleet streaming requires AURA distributed dependencies"
                 ) from exc
-            self._client = redis.from_url(self.url, decode_responses=True)
+            self._client = redis.from_url(
+                self.url,
+                decode_responses=True,
+                socket_connect_timeout=2.0,
+                socket_timeout=10.0,
+            )
         return self._client
 
     def ping(self) -> bool:
-        return bool(self.client.ping())
+        try:
+            return bool(self.client.ping())
+        except self._redis_errors as exc:
+            raise RuntimeError("Redis connection failed") from exc
 
     def close(self) -> None:
         if self._client is not None:
@@ -67,11 +83,14 @@ class RedisFleetSSE:
         }
         deadline = time.monotonic() + duration_seconds
         while time.monotonic() < deadline:
-            rows = self.client.xread(
-                cursors,
-                block=block_ms,
-                count=100,
-            )
+            try:
+                rows = self.client.xread(
+                    cursors,
+                    block=block_ms,
+                    count=100,
+                )
+            except self._redis_errors as exc:
+                raise RuntimeError("Redis stream read failed") from exc
             if not rows:
                 yield b": heartbeat\n\n"
                 continue

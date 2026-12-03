@@ -349,9 +349,10 @@ class FinancialCorrectionRequest(BaseModel):
         elif self.kind == FinancialCorrectionKind.FEE_ADJUSTMENT:
             if self.fee_delta == 0 or self.net_realized_pnl_delta != -self.fee_delta:
                 raise ValueError("fee correction P&L delta must exactly negate the fee delta")
-        elif self.kind == FinancialCorrectionKind.BROKER_TRADE_CORRECTION:
-            if not self.target_trade_id or not self.corrected_fields:
-                raise ValueError("broker trade correction requires target and corrected fields")
+        elif self.kind == FinancialCorrectionKind.BROKER_TRADE_CORRECTION and (
+            not self.target_trade_id or not self.corrected_fields
+        ):
+            raise ValueError("broker trade correction requires target and corrected fields")
         if self.mode == FinancialMode.CONTROLLED_LIVE and (
             self.evidence_sha256 is None or not self.reconciliation_id
         ):

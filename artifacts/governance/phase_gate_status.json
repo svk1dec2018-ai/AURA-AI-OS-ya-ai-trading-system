@@ -1,5 +1,5 @@
 {
-  "ledger_sha256": "af87d16ae1c6de7e0ccac60157aff94a3ba177b2556cdb6d6b1161441396a53e",
+  "ledger_sha256": "4965bbf91f4affe38b7a2d59300b0e20c7a303fc78453329a1b084bbdeb03c5d",
   "policy": "AURA dependency-aware mandatory phase gates 0-15",
   "records": [
     {
@@ -8,17 +8,17 @@
         {
           "output": "module_map.md",
           "path": "artifacts/governance/module_map.md",
-          "sha256": "c7796a22473a38cb6ff4c2251b297801d1971a789cbdd03eccc75c639859d4a0"
+          "sha256": "7efe12a67797d82d4db1937e4b1a6e8be7b395859397978dcd48fb0963ee9f5f"
         },
         {
           "output": "repo_audit.json",
           "path": "artifacts/governance/repo_audit.json",
-          "sha256": "f7bf12b487c91fcf4ee9ffea852c4d683d635ed05a56c58560ae09be3bc1214f"
+          "sha256": "ed7e7fc46b2779ae142d5039dd1035d4ec70e5686bb9e60ac59f94b939e6aa4b"
         },
         {
           "output": "test_inventory.json",
           "path": "artifacts/governance/test_inventory.json",
-          "sha256": "c6166bf23ff8195f4bdb69d2009c89e56dd1c70334d29567756dd7880c518222"
+          "sha256": "4e5148e2fe8dab73983f6173d80ec8ff55bf8a1fba531ae14486f1441e3bebef"
         }
       ],
       "phase": 0,
@@ -35,7 +35,7 @@
         {
           "output": "Schema test report",
           "path": "artifacts/governance/core_contract_schema_report.json",
-          "sha256": "bad5623b9eb5f3ec1696887631900d412b27e953e71aee3b94b21effa47d405d"
+          "sha256": "3a9add8b2c208efa1ad9c1e738a3458d768782888b31bcbc8413d2834e1db70d"
         }
       ],
       "phase": 1,

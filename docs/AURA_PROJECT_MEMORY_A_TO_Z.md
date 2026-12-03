@@ -1087,6 +1087,34 @@ The long-term moat is not a particular LLM. It is the quality of:
 
 # FINAL CONTINUITY RULE
 
+### 2026-12-03 — FINAL-SOFTWARE-READINESS-REPAIRS
+**Commit:** See the associated Git commit; based on main `45c056f`.
+**Area:** Reproducible testing, owner dashboard, local fleet and container startup.
+**What changed:** Dhan universe tests use explicit fixture dates before and after
+expiry. Current Ruff findings were repaired without changing financial validation
+or audit semantics. Dashboard status text and the narrow terminal grid can shrink
+on mobile; icon metadata uses the existing SVG and the standard Next.js start
+command now matches the configured output. CI installs the dashboard lockfile
+with npm ci and checks the container's actual default CLI arguments offline.
+The image supplies its required Coinbase/BTC-USD arguments and excludes dashboard
+build/dependency files. Incremental TypeScript metadata is ignored. Redis is
+published on loopback only; an existing unsafe binding is rejected without
+removing its container or data. Optional Redis streaming failures produce bounded,
+credential-free unavailable responses rather than dropped HTTP connections.
+**Why:** Final testing reproduced an expired fixture, tool-version lint drift,
+mobile overflow, a broken image default command and an unavailable Redis error
+path; review also found an unauthenticated Redis port exposed on all interfaces.
+**Evidence:** Fixed-date expiry tests, financial/alert regression checks, optional
+Redis failure tests, PowerShell container-binding cases, browser viewport sweeps,
+complete ordered governance regeneration, Python 3.11/3.12 verification and an
+offline non-root container smoke are the acceptance checks for this change.
+**Status:** REAL software repairs; external Windows/MT5 DEMO and elapsed
+broker-forward release evidence remain UNVERIFIED in this Linux environment.
+**Risk impact:** No new financial authority. Redis network exposure is reduced;
+RiskEngine, DEMO checks, broker/live promotion and human approval remain intact.
+**Follow-up:** Run the all-market doctor on the intended Windows/MT5 host and
+collect accepted broker-origin forward evidence before any live-money promotion.
+
 ### 2026-09-17 — MT5-PYTHON-FILLING-COMPATIBILITY
 **Commit:** Working tree; see subsequent Git history.
 **Area:** Official MT5 bridge / protected DEMO execution readiness.

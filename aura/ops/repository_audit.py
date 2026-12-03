@@ -542,23 +542,26 @@ def _find_stub_candidates(
                     "intentional" if intentional else "review-required",
                 )
             )
-        elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
-            if node.value.value is Ellipsis:
-                function = _nearest_parent(
-                    node,
-                    parents,
-                    (ast.FunctionDef, ast.AsyncFunctionDef),
+        elif (
+            isinstance(node, ast.Expr)
+            and isinstance(node.value, ast.Constant)
+            and node.value.value is Ellipsis
+        ):
+            function = _nearest_parent(
+                node,
+                parents,
+                (ast.FunctionDef, ast.AsyncFunctionDef),
+            )
+            owner = parents.get(function) if function is not None else None
+            intentional = isinstance(owner, ast.ClassDef) and class_contracts.get(owner, False)
+            findings.append(
+                _stub_finding(
+                    path,
+                    node.lineno,
+                    "protocol-contract" if intentional else "ellipsis",
+                    "intentional" if intentional else "review-required",
                 )
-                owner = parents.get(function) if function is not None else None
-                intentional = isinstance(owner, ast.ClassDef) and class_contracts.get(owner, False)
-                findings.append(
-                    _stub_finding(
-                        path,
-                        node.lineno,
-                        "protocol-contract" if intentional else "ellipsis",
-                        "intentional" if intentional else "review-required",
-                    )
-                )
+            )
 
     for token in tokenize.generate_tokens(io.StringIO(source).readline):
         if token.type != tokenize.COMMENT:

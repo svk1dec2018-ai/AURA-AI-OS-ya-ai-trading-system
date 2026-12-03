@@ -185,7 +185,7 @@ def test_unknown_journal_event_blocks_recovery(tmp_path) -> None:
 def test_alert_timestamps_must_be_timezone_aware(model) -> None:
     if model is AlertEvent:
         with pytest.raises(ValidationError, match="timezone-aware"):
-            alert(created_at=datetime(2026, 1, 1))  # noqa: DTZ001 - invalid input under test
+            alert(created_at=datetime(2026, 1, 1))  # Invalid input under test.
     else:
         with pytest.raises(ValidationError, match="timezone-aware"):
             model(
@@ -194,5 +194,5 @@ def test_alert_timestamps_must_be_timezone_aware(model) -> None:
                 destination_hash="h",
                 delivered=True,
                 attempts=1,
-                completed_at=datetime(2026, 1, 1),  # noqa: DTZ001 - invalid input under test
+                completed_at=datetime(2026, 1, 1),  # Invalid input under test.
             )

@@ -93,7 +93,7 @@ path cannot be written.
 No broker credentials are required:
 
 ```powershell
-python examples/run_public_crypto_live.py
+python examples/run_public_crypto_live.py coinbase BTC-USD
 ```
 
 Strategy research farm:
@@ -247,6 +247,31 @@ When a future live broker adapter is approved:
 7. preserve immutable release and runtime evidence for rollback.
 
 ## CI and security
+
+The local fleet launcher publishes Redis on `127.0.0.1:6379` only. Before it
+starts an existing named Redis container, it verifies that every published Redis
+binding is loopback-only. If an older container exposes Redis on all interfaces,
+the launcher stops with migration instructions and preserves the container and
+its data. Back up the Redis data and recreate that container with
+`-p 127.0.0.1:6379:6379` before restarting the fleet.
+
+The Python image's default command streams public Coinbase `BTC-USD` quotes.
+CI validates that command's actual arguments with networking disabled and checks
+non-root runtime writes. This is a startup check, not evidence that the external
+feed is available. Compose continues to select the separate public-paper
+autonomy service explicitly.
+
+For the dashboard, use `npm ci`, `npm run typecheck`, `npm run build`, and
+`npm run start`. The supported launcher serves the standard Next.js production
+build on loopback; it does not consume a standalone output bundle. Incremental
+TypeScript build metadata is ignored so it cannot invalidate the source audit.
+
+Regenerate governance artifacts using the **complete ordered sequence in CI**
+after changing source or documentation, then run their checks and the full test
+suite. Running the phase-zero generator alone resets the later phase ledger.
+The repository-profile doctor checks repository evidence; deployment acceptance
+also requires the intended Windows host's `all-market` doctor and MT5 DEMO
+preflight. A repository PASS does not prove that those external services work.
 
 Every push/PR runs:
 

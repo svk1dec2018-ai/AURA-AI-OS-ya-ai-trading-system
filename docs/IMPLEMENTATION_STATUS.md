@@ -4,8 +4,9 @@ This document is the current source of truth for what is implemented in code ver
 
 > **Mandatory governance status:** Code presence is no longer a phase-completion
 > claim. The machine-readable authority is
-> `artifacts/governance/phase_gate_status.json`. Phases 0–10 are PASS; Phases 11–15
-> remain BLOCKED until their named validation evidence is produced and accepted.
+> `artifacts/governance/phase_gate_status.json`. Software phases 0–10 and 12–14
+> are PASS. Broker live-readiness Phase 11 and controlled-live Phase 15 remain
+> BLOCKED until their named external validation evidence is produced and accepted.
 > Existing later-phase code is preserved as implementation inventory, not
 > retroactive gate certification.
 

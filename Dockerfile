@@ -24,4 +24,4 @@ USER aura
 
 VOLUME ["/app/runtime"]
 
-CMD ["python", "examples/run_public_crypto_live.py"]
+CMD ["python", "examples/run_public_crypto_live.py", "coinbase", "BTC-USD"]

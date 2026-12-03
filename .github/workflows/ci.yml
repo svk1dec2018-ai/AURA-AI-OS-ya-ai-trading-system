@@ -99,7 +99,7 @@ jobs:
           node-version: "22"
       - name: Install dashboard dependencies
         working-directory: dashboard
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Dashboard typecheck
         working-directory: dashboard
         run: npm run typecheck
@@ -116,3 +116,25 @@ jobs:
       - uses: actions/checkout@v6
       - name: Build non-root production image
         run: docker build --tag aura-ai-os:ci .
+      - name: Validate default container command offline
+        run: |
+          docker image inspect aura-ai-os:ci --format '{{json .Config.Cmd}}' > /tmp/aura-container-command.json
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          command = json.loads(Path('/tmp/aura-container-command.json').read_text())
+          smoke = (
+              'import os,runpy,sys; from pathlib import Path; '
+              'assert os.getuid() != 0; '
+              'state=Path("/app/runtime/container-smoke"); state.write_text("ok"); state.unlink(); '
+              'script=sys.argv[1]; sys.argv=sys.argv[1:]; '
+              'runpy.run_path(script,run_name="container_smoke")["_args"]()'
+          )
+          subprocess.run(
+              ['docker', 'run', '--rm', '--network', 'none', '--read-only',
+               'aura-ai-os:ci', command[0], '-c', smoke, *command[1:]],
+              check=True,
+          )
+          PY

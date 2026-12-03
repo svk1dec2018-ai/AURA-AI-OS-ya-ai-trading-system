@@ -12,3 +12,7 @@ tests
 *_validation.txt
 dist
 build
+*.egg-info
+
+# The Python image does not include the separately built dashboard.
+dashboard

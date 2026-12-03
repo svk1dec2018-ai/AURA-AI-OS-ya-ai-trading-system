@@ -9,13 +9,13 @@
   },
   "files": [
     {
-      "async_test_functions": 1,
+      "async_test_functions": 2,
       "path": "tests/test_adaptive_model_router.py",
       "phase_coverage": [
         1,
         9
       ],
-      "sha256": "1c5650a066b6d444f83e1e4bacaf665e1f888d9afadceeaccb1f8f3b15564259",
+      "sha256": "690eb20329cf73e9caedd2e1d136da9e090d6d0a3df2196462b67eba1f99ee7f",
       "source_dependencies": [
         "aura/agents/adaptive_model_router.py",
         "aura/agents/models.py",
@@ -23,10 +23,11 @@
         "aura/agents/reliability.py",
         "aura/domain/models.py"
       ],
-      "static_test_functions": 4,
+      "static_test_functions": 5,
       "test_classes": [],
       "test_functions": [
         "test_routed_specialist_exposes_selected_model_and_route_audit_features",
+        "test_routed_specialist_falls_back_when_top_provider_fails",
         "test_router_exploits_role_specific_forward_reliability",
         "test_router_gives_under_tested_model_exploration_bonus",
         "test_router_keeps_multiple_opinion_slots_diverse"
@@ -421,21 +422,27 @@
       "async_test_functions": 0,
       "path": "tests/test_aura_fleet_runtime.py",
       "phase_coverage": [
-        12
+        12,
+        13
       ],
-      "sha256": "270157b970f40b68b71a312df82a36cc2799d80f1758b6e19f23eda44c9e7618",
+      "sha256": "a2246b85e98c4618871bf717c28bd79855df35e5162a40bba516082fe418680b",
       "source_dependencies": [
         "aura/fleet/bus.py",
         "aura/fleet/events.py",
         "aura/fleet/manifest.py",
         "aura/fleet/streaming.py",
-        "aura/fleet/worker.py"
+        "aura/fleet/worker.py",
+        "aura/webapp/server_v3.py"
       ],
-      "static_test_functions": 4,
+      "static_test_functions": 8,
       "test_classes": [],
       "test_functions": [
         "test_beginner_fleet_launchers_exist",
+        "test_fleet_http_returns_503_without_redis_credentials",
+        "test_fleet_stream_emits_safe_error_and_closes_after_redis_read_failure",
         "test_in_memory_latest_cursor_matches_redis_semantics",
+        "test_sse_reader_bounds_network_timeouts",
+        "test_sse_reader_keeps_redis_dependency_optional",
         "test_sse_reader_serializes_redis_fleet_event",
         "test_worker_emits_health_without_business_fabrication"
       ]
@@ -1350,7 +1357,7 @@
         1,
         5
       ],
-      "sha256": "1ed352d42305f8af5f36c06c4ebef97935b4bb68011bced36c1cebba622687b5",
+      "sha256": "7ad6543fec6077b359ab9e09a841c0759b2b3d1d16015a04985bba3a0becc636",
       "source_dependencies": [
         "aura/data/dhan_instruments.py",
         "aura/data/dhan_universe_planner.py",
@@ -1634,16 +1641,18 @@
       "phase_coverage": [
         15
       ],
-      "sha256": "32400fdcd67c158e414352afcbbe76e0a23ec4e51c8609c6d6e6415f18021ddf",
+      "sha256": "dea60715fcd35fbbdc3711ab781459f6120d1ed6876696ddb43e5c72f98f4765",
       "source_dependencies": [
         "aura/ops/final_doctor.py"
       ],
-      "static_test_functions": 5,
+      "static_test_functions": 7,
       "test_classes": [],
       "test_functions": [
         "test_final_doctor_fails_closed_if_live_ack_leaks_into_non_live",
         "test_final_doctor_repository_profile_is_software_ready",
         "test_final_production_launchers_and_env_loader_exist",
+        "test_fleet_redis_launcher_rejects_nonlocal_bindings",
+        "test_free_cloud_env_defaults_are_safe_and_free_first",
         "test_fresh_template_keeps_local_ai_off_until_installed",
         "test_private_env_file_is_gitignored"
       ]
@@ -1790,6 +1799,28 @@
         "test_probe_rejects_non_local_ollama_endpoint",
         "test_probe_reports_exact_missing_models_without_credentials",
         "test_unknown_preset_and_unbounded_keep_alive_fail_closed"
+      ]
+    },
+    {
+      "async_test_functions": 2,
+      "path": "tests/test_free_cloud_ai_providers.py",
+      "phase_coverage": [
+        9
+      ],
+      "sha256": "55129f10326998fa94a7648314a47804537094cf0e80f58f32e2f500dde0b6ec",
+      "source_dependencies": [
+        "aura/agents/compatible_cloud_providers.py",
+        "aura/ai/openai_chat_compatible.py",
+        "aura/ai/openai_responses.py"
+      ],
+      "static_test_functions": 5,
+      "test_classes": [],
+      "test_functions": [
+        "test_cloud_provider_keys_are_not_reused_from_openai",
+        "test_default_model_lists_do_not_require_every_optional_key",
+        "test_fixed_responses_provider_endpoints",
+        "test_gemini_uses_fixed_google_openai_compatible_endpoint",
+        "test_optional_cloud_providers_are_disabled_when_model_lists_blank"
       ]
     },
     {
@@ -2544,6 +2575,25 @@
       "test_classes": [],
       "test_functions": [
         "test_markets_scan_concurrently_then_share_one_reserved_risk_budget"
+      ]
+    },
+    {
+      "async_test_functions": 1,
+      "path": "tests/test_nvidia_integration.py",
+      "phase_coverage": [
+        9
+      ],
+      "sha256": "299be440bf606c39f7fbd4fda02c7332c34d7e2889c84d3f5b17617701e9ff12",
+      "source_dependencies": [
+        "aura/agents/nvidia_provider.py",
+        "aura/ai/openai_chat_compatible.py"
+      ],
+      "static_test_functions": 3,
+      "test_classes": [],
+      "test_functions": [
+        "test_nvidia_chat_client_uses_fixed_nvidia_endpoint",
+        "test_nvidia_model_builds_without_openai_key",
+        "test_nvidia_models_do_not_reuse_openai_key"
       ]
     },
     {
@@ -3671,7 +3721,7 @@
         2,
         13
       ],
-      "sha256": "f794090c00dc9223b0ad8661790e8365086dc7325da95d37289f3641f1cf3337",
+      "sha256": "00011aa362d9c10940820c51748025b93ac2801661abf1d27c122f3cbabb67c8",
       "source_dependencies": [
         "aura/interface/alerts.py",
         "aura/persistence/wal.py"
@@ -3803,9 +3853,9 @@
   ],
   "schema_version": 1,
   "summary": {
-    "async_test_functions": 97,
+    "async_test_functions": 101,
     "modules_without_static_tests": [],
-    "static_test_functions": 702,
-    "test_modules": 169
+    "static_test_functions": 717,
+    "test_modules": 171
   }
 }

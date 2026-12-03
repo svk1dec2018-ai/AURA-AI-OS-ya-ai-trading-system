@@ -1,4 +1,7 @@
+from datetime import UTC, datetime
 from decimal import Decimal
+
+import pytest
 
 from aura.data.dhan_instruments import DhanExchangeSegment, DhanInstrumentMaster
 from aura.data.dhan_universe_planner import DhanUniversePlanner, DhanUniversePolicy
@@ -51,7 +54,22 @@ def test_dhan_master_builds_index_cash_future_option_and_mcx_contracts() -> None
     assert mcx.underlying == "GOLD"
 
 
-def test_dhan_primary_plan_keeps_index_context_without_trading_it() -> None:
+@pytest.mark.parametrize(
+    ("as_of", "expected_assets"),
+    [
+        (
+            datetime(2026, 8, 26, tzinfo=UTC),
+            [AssetClass.INDEX, AssetClass.CASH_EQUITY, AssetClass.FUTURE],
+        ),
+        (
+            datetime(2026, 10, 6, tzinfo=UTC),
+            [AssetClass.INDEX, AssetClass.CASH_EQUITY],
+        ),
+    ],
+)
+def test_dhan_primary_plan_keeps_index_context_without_trading_it(
+    as_of: datetime, expected_assets: list[AssetClass]
+) -> None:
     instruments = DhanInstrumentMaster.from_csv_text(CSV).to_canonical_universe()
     plan = DhanUniversePlanner(
         DhanUniversePolicy(
@@ -59,12 +77,8 @@ def test_dhan_primary_plan_keeps_index_context_without_trading_it() -> None:
             max_primary_cash_symbols=1,
             max_primary_futures=1,
         )
-    ).primary_plan(instruments)
-    assert [item.asset_class for item in plan.streamed] == [
-        AssetClass.INDEX,
-        AssetClass.CASH_EQUITY,
-        AssetClass.FUTURE,
-    ]
+    ).primary_plan(instruments, as_of=as_of)
+    assert [item.asset_class for item in plan.streamed] == expected_assets
     assert not plan.streamed[0].tradable
 
 

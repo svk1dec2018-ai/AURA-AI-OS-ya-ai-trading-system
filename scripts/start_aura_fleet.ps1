@@ -32,6 +32,16 @@ if ($LASTEXITCODE -ne 0) { throw "Docker is installed but the Docker engine is n
 
 $Exists = (& docker ps -a --filter "name=^/$RedisName$" --format "{{.Names}}")
 if ($Exists -eq $RedisName) {
+    $PortBindingsJson = (& docker inspect --format "{{json .HostConfig.PortBindings}}" $RedisName)
+    if ($LASTEXITCODE -ne 0) { throw "Could not inspect the existing AURA Redis port bindings." }
+    $PortBindings = $PortBindingsJson | ConvertFrom-Json
+    $RedisBindings = @($PortBindings.'6379/tcp')
+    $UnsafeRedisBindings = @($RedisBindings | Where-Object {
+        $null -eq $_ -or $_.HostIp -notin @("127.0.0.1", "::1")
+    })
+    if ($RedisBindings.Count -eq 0 -or $UnsafeRedisBindings.Count -gt 0) {
+        throw "Existing AURA Redis container is not loopback-only. Back up its Redis data, then recreate it with -p 127.0.0.1:6379:6379 before restarting AURA. The existing container and data have been preserved."
+    }
     $Running = (& docker inspect -f "{{.State.Running}}" $RedisName)
     if ($Running -ne "true") {
         Write-Host "Starting existing AURA Redis container..."
@@ -41,7 +51,7 @@ if ($Exists -eq $RedisName) {
     }
 } else {
     Write-Host "Creating AURA Redis 7 container..."
-    & docker run -d --name $RedisName -p 6379:6379 --restart unless-stopped redis:7-alpine | Out-Null
+    & docker run -d --name $RedisName -p 127.0.0.1:6379:6379 --restart unless-stopped redis:7-alpine | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Could not start the AURA Redis container." }
 }
 

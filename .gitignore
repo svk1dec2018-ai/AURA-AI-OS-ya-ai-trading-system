@@ -20,3 +20,4 @@ tmp/pdfs/
 dashboard/node_modules/
 dashboard/.next/
 dashboard/out/
+*.tsbuildinfo
